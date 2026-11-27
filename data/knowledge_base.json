@@ -1,0 +1,215 @@
+[
+  {
+    "id": "PASS-001",
+    "title": "Password Reset Guide",
+    "category": "Accounts",
+    "problem": "A user forgot their password or cannot sign in.",
+    "keywords": [
+      "password",
+      "forgot",
+      "login",
+      "log in",
+      "sign in",
+      "account",
+      "reset"
+    ],
+    "steps": [
+      "Check that Caps Lock and the keyboard language are correct.",
+      "Confirm that the correct account is selected.",
+      "Use your organization's official password-reset page or process.",
+      "If the account is locked, wait for the stated lockout period or contact an authorized administrator.",
+      "Never share your password with anyone, including support staff."
+    ],
+    "when_to_escalate": "Contact an authorized IT administrator if the account remains locked, the reset process fails, or you suspect someone else accessed the account."
+  },
+  {
+    "id": "VPN-001",
+    "title": "VPN Troubleshooting",
+    "category": "Networking",
+    "problem": "A user cannot connect to a work VPN or the VPN connection times out.",
+    "keywords": [
+      "vpn",
+      "virtual",
+      "private",
+      "network",
+      "timeout",
+      "remote",
+      "connect"
+    ],
+    "steps": [
+      "Confirm that the device can access the internet without the VPN.",
+      "Check that the VPN client is open and updated according to company policy.",
+      "Disconnect and reconnect using the organization's approved VPN profile.",
+      "Check whether the device date and time are correct.",
+      "Record the exact VPN error message and connection time.",
+      "Do not change server addresses or security settings unless your IT administrator instructs you to."
+    ],
+    "when_to_escalate": "Escalate if the VPN still times out, multiple employees are affected, or the account may need an access-policy review."
+  },
+  {
+    "id": "EMAIL-001",
+    "title": "Email Configuration",
+    "category": "Applications",
+    "problem": "A user cannot send or receive email or add an email account to an application.",
+    "keywords": [
+      "email",
+      "mail",
+      "outlook",
+      "inbox",
+      "smtp",
+      "imap",
+      "send",
+      "receive"
+    ],
+    "steps": [
+      "Check internet connectivity and whether webmail is accessible.",
+      "Confirm the email address is typed correctly.",
+      "Check whether the mailbox storage quota has been reached.",
+      "Review any error message shown by the email application.",
+      "Use only the organization's approved server settings and sign-in method.",
+      "Do not send passwords or authentication codes in a support request."
+    ],
+    "when_to_escalate": "Escalate if webmail is also unavailable, the mailbox is disabled, or organization mail-server settings may be incorrect."
+  },
+  {
+    "id": "SOFT-001",
+    "title": "Software Installation Help",
+    "category": "Applications",
+    "problem": "A user needs help installing or updating an application.",
+    "keywords": [
+      "software",
+      "install",
+      "installation",
+      "application",
+      "app",
+      "update",
+      "program"
+    ],
+    "steps": [
+      "Confirm that the software is approved by your organization.",
+      "Check that the device meets the application's system requirements.",
+      "Download software only from the official vendor or company software portal.",
+      "Close the application before installing an update if required.",
+      "Read any installation error carefully and record its exact wording.",
+      "Avoid bypassing administrator controls or security warnings."
+    ],
+    "when_to_escalate": "Contact IT if administrator permission is required, the installer is blocked, or the software is not on the approved list."
+  },
+  {
+    "id": "NET-001",
+    "title": "Wi-Fi and Internet Troubleshooting",
+    "category": "Networking",
+    "problem": "A device connects to Wi-Fi but cannot access the internet.",
+    "keywords": [
+      "wifi",
+      "wireless",
+      "internet",
+      "connection",
+      "connected",
+      "offline",
+      "router"
+    ],
+    "steps": [
+      "Check whether another trusted device can access the internet on the same Wi-Fi.",
+      "Turn Wi-Fi off and back on, then reconnect.",
+      "Check that Airplane Mode is disabled.",
+      "Restart the router only if you are authorized and it is safe to do so.",
+      "Run `ping 8.8.8.8` in Terminal to test basic IP connectivity.",
+      "If IP connectivity works but domain names do not, test DNS with `nslookup example.com`."
+    ],
+    "when_to_escalate": "Escalate if multiple devices are affected or the connection remains unavailable."
+  },
+  {
+    "id": "DNS-001",
+    "title": "Website or DNS Troubleshooting",
+    "category": "Networking",
+    "problem": "A website does not load or the browser reports a DNS error.",
+    "keywords": [
+      "website",
+      "webpage",
+      "browser",
+      "dns",
+      "domain",
+      "site",
+      "loading"
+    ],
+    "steps": [
+      "Check whether other websites load.",
+      "Confirm the web address is correct.",
+      "Try another browser or a private browsing window.",
+      "Check internet connectivity.",
+      "Run `nslookup example.com` and note the result.",
+      "Record the browser error code and time of the issue."
+    ],
+    "when_to_escalate": "Escalate if the affected site is business-critical or several users have the same issue."
+  },
+  {
+    "id": "WIN-001",
+    "title": "Slow Windows Computer",
+    "category": "Windows",
+    "problem": "A Windows computer responds slowly, freezes, or takes a long time to start.",
+    "keywords": [
+      "slow",
+      "windows",
+      "computer",
+      "laptop",
+      "freezing",
+      "performance",
+      "startup"
+    ],
+    "steps": [
+      "Save your work before troubleshooting.",
+      "Restart the computer if appropriate.",
+      "Open Task Manager using Ctrl + Shift + Esc.",
+      "Review CPU, Memory, and Disk usage.",
+      "Close applications you recognize and no longer need.",
+      "Check available storage in Settings > System > Storage."
+    ],
+    "when_to_escalate": "Escalate if the computer repeatedly freezes, overheats, or reports disk errors."
+  },
+  {
+    "id": "PRN-001",
+    "title": "Printer Troubleshooting",
+    "category": "Hardware",
+    "problem": "A printer receives a print request but does not print.",
+    "keywords": [
+      "printer",
+      "printing",
+      "print",
+      "paper",
+      "queue",
+      "hardware"
+    ],
+    "steps": [
+      "Check that the printer is powered on and displays no error.",
+      "Check paper, ink or toner, and visible paper jams.",
+      "Confirm that the correct printer is selected.",
+      "Check the printer's network or USB connection.",
+      "Review the print queue for paused or stuck jobs.",
+      "Try printing a test page if permitted."
+    ],
+    "when_to_escalate": "Escalate if there is a hardware fault or a shared office printer is unavailable to multiple users."
+  },
+  {
+    "id": "LIN-001",
+    "title": "Linux Disk Space Check",
+    "category": "Linux",
+    "problem": "A Linux machine may be running low on available disk space.",
+    "keywords": [
+      "linux",
+      "disk",
+      "storage",
+      "space",
+      "filesystem",
+      "full"
+    ],
+    "steps": [
+      "Open a terminal.",
+      "Run `df -h` to view filesystem space.",
+      "Run `du -sh ~/Downloads` to check the size of your Downloads folder.",
+      "Identify large files before deleting anything.",
+      "Do not delete system files or shared data you do not understand."
+    ],
+    "when_to_escalate": "Escalate if a system filesystem is nearly full or you are unsure which files are safe to remove."
+  }
+]
