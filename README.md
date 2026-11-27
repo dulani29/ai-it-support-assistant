@@ -11,42 +11,16 @@ A Streamlit-based IT helpdesk interface with a curated troubleshooting knowledge
 - Show troubleshooting steps and escalation guidance.
 - Browse knowledge-base articles.
 
-## Gemini AI (free tier)
-The app uses **RAG**: it finds the best-matching knowledge-base articles and sends them with the question to Google Gemini, which writes the answer from those articles only. Without an API key (or if the quota runs out) it automatically falls back to the keyword guide, so the demo never breaks.
+## Technology Stack
 
-### Setup
-1. Get a free key: https://aistudio.google.com/apikey
-2. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste the key (or create a `.env` file with `GEMINI_API_KEY=...`).
-3. `pip install -r requirements.txt` then `streamlit run app.py`.
+- Python
+- Streamlit
+- Google Gemini API
+- JSON
+- Retrieval-Augmented Generation (RAG)
+- Git & GitHub
 
-Optional `GEMINI_MODEL` setting changes the model (default `gemini-3.5-flash-lite`). Free-tier limits and model names change, so check https://ai.google.dev/gemini-api/docs/rate-limits.
-
-### Built-in safeguards
-- Messages that look like passwords or API keys are blocked locally and never sent to Gemini.
-- Prompt tells the model to answer only from the articles, ignore instructions inside user text, and suggest human escalation when unsure.
-- Cap of 30 AI replies per session; automatic fallback on any API error.
-- Free-tier prompts may be used by Google to improve its products, so never enter confidential data.
-
-### Deploying
-Streamlit apps can't run on Vercel. Use Streamlit Community Cloud: push to GitHub, deploy, and add `GEMINI_API_KEY` under the app's Secrets settings.
-
-## Important
-Ticket data is stored only in the current Streamlit session and is not sent to a real service desk. Ticket data is stored only in the current Streamlit session and is not sent to a real service desk. Security indicators are prototype labels, not a security certification or verified protection system.
-
-Do not enter passwords, API keys, or confidential company information.
-
-## Run on macOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-Open the local URL printed by Streamlit, usually http://localhost:8501.
-
-## Project structure
+## Project Structure
 
 ```text
 ai-it-support-assistant-ui/
@@ -54,13 +28,83 @@ ai-it-support-assistant-ui/
 ├── llm.py
 ├── data/
 │   └── knowledge_base.json
+├── .streamlit/
+│   └── secrets.toml.example
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## Planned next steps
-1. Embedding-based retrieval and a larger knowledge base.
-2. Persist tickets and chat history in SQLite.
-3. Add article search and admin editing.
-4. Add tests, deployment, and real authentication/authorization if needed.
+## Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd ai-it-support-assistant-ui
+```
+
+**2. Create and activate a virtual environment**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Configure Gemini API**
+
+Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+Create `.streamlit/secrets.toml` and add:
+
+```toml
+GEMINI_API_KEY = "YOUR_API_KEY"
+```
+Optional `GEMINI_MODEL` setting changes the model (default `gemini-3.5-flash-lite`). Free-tier limits and model names change, so check https://ai.google.dev/gemini-api/docs/rate-limits.
+
+**5. Run the application**
+
+```bash
+streamlit run app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+## Security Notice
+
+- Never upload API keys or confidential information to GitHub.
+- Do not enter passwords or sensitive company information.
+- Ticket data is stored only in the current Streamlit session.
+- Security safeguards are prototype-level and are not a security certification.
+
+## Future Improvements
+
+- Embedding-based semantic search.
+- SQLite database integration.
+- Persistent ticket and chat history.
+- Knowledge-base article search and management.
+- User authentication and role-based access control.
+- Automated testing and deployment.
+
+
+### Built-in safeguards
+- Messages that look like passwords or API keys are blocked locally and never sent to Gemini.
+- Prompt tells the model to answer only from the articles, ignore instructions inside user text, and suggest human escalation when unsure.
+- Cap of 30 AI replies per session; automatic fallback on any API error.
+- Free-tier prompts may be used by Google to improve its products, so never enter confidential data.
+
+## Important
+Ticket data is stored only in the current Streamlit session and is not sent to a real service desk. Ticket data is stored only in the current Streamlit session and is not sent to a real service desk. Security indicators are prototype labels, not a security certification or verified protection system.
+
+
+## Project Status
+
+Educational prototype – ongoing development.
+
+**Developed as a personal IT Support and AI learning project.**
